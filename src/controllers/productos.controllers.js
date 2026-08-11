@@ -4,6 +4,7 @@ export const prueba = (req, res) => {
     res.json({ message: "Bienvenido a mi backend" 
 
     })
+
 }
 
 export const crearProducto = async (req, res) => {
@@ -16,4 +17,28 @@ export const crearProducto = async (req, res) => {
         res.status(500).json({ message: "Ocurrió un error al intentar crear un producto" })
     }
 
+}
+
+export const listarProductos = async (req, res) => {
+    try{
+        const productos = await Producto.find()
+        res.status(200).json(productos)
+    }catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Ocurrió un error al intentar listar los productos" })
+    }
+}
+
+export const buscarProductoPorID = async (req, res) => {
+    try{
+        console.log(req.params.id)
+        const productoBuscado = await Producto.findById(req.params.id)
+        if(!productoBuscado){
+            return res.status(404).json({ message: "No se encontro el producto con el id enviado" })
+        }
+        res.status(200).json(productoBuscado)
+    }catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Ocurrió un error al intentar buscar el producto por id" })
+    }
 }

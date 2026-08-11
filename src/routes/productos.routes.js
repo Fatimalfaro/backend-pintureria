@@ -1,8 +1,9 @@
 import {Router} from "express";
-import { prueba, crearProducto } from "../controllers/productos.controllers.js";
+import { prueba, crearProducto, listarProductos, buscarProductoPorID } from "../controllers/productos.controllers.js";
 
 const router = Router()
 router.route('/test').get(prueba)
-router.route('/').post(crearProducto)
+router.route('/').post(crearProducto).get(listarProductos)
+router.route('/:id').get(buscarProductoPorID)
 
 export default router
