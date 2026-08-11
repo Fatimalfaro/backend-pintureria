@@ -10,9 +10,17 @@ export default class Server{
         this.PORT = process.env.PORT || 3000;
     }
 
+    middlewares(){
+        this.app.use(cors());
+        this.app.use(morgan("dev"));
+        this.app.use(express.json());
+        const __dirname = dirname(fileURLToPath(import.meta.url));
+        this.app.use(express.static(__dirname + "../../public"));
+    }
+
     listen(){
         this.app.listen(this.PORT, () => {
-            console.log(`Servidor activo en https://localhost:${this.PORT}`);
+            console.info(`Servidor activo en https://localhost:${this.PORT}`);
         });
 }
 }
