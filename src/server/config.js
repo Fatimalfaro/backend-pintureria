@@ -21,7 +21,7 @@ export default class Server{
 
     listen(){
         this.app.listen(this.PORT, () => {
-            console.info(`Servidor activo en https://localhost:${this.PORT}`);
+            console.info(`Servidor activo en http://localhost:${this.PORT}`);
         });
 }
 }
