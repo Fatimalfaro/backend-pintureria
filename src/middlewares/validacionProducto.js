@@ -1,4 +1,4 @@
-import {body} from "express-validator";
+import {body, param} from "express-validator";
 import resultadoValidacion from "./resultadoValidacion.js";
 
 export const validacionProducto = [
@@ -44,4 +44,8 @@ export const validacionProducto = [
 
     resultadoValidacion
    
+];
+
+export const validacionIDProducto=[
+    param('id').isMongoId().withMessage("El id enviado no tiene el formato de ID de MongoDB"), resultadoValidacion
 ]
