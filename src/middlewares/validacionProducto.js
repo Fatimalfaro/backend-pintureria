@@ -6,7 +6,17 @@ const reglasProducto = [
     .isString()
     .withMessage("El nombre del producto debe ser una cadena de texto")
     .isLength({min: 3, max: 100})
-    .withMessage("El nombre del producto debe tener entre 3 y 100 caracteres"),
+    .withMessage("El nombre del producto debe tener entre 3 y 100 caracteres")
+    .custom(async(valor, {req}) => {
+        const productoExistente = await Producto.findOne({nombreProducto: valor})
+        if(!productoExistente){
+           return true
+        }
+        if(req.params?.id && productoExistente._id.toString() === req.params.id){
+            return true
+        }
+         throw new Error("El producto ya existe en la base de datos")
+    }),
 
     body("precio")
     .isNumeric()
@@ -36,6 +46,10 @@ const reglasProducto = [
 
 export const validacionProducto = [
     ...reglasProducto.map((regla) => regla.notEmpty().withMessage("Este campo es obligatorio")), resultadoValidacion
+];
+
+export const validacionPatchProducto = [
+    ...reglasProducto.map((regla) => regla.optional({values: 'falsy'})), resultadoValidacion
 ];
 
 export const validacionIDProducto=[
