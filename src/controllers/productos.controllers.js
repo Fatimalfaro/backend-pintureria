@@ -39,6 +39,32 @@ export const buscarProductoPorID = async (req, res) => {
         res.status(200).json(productoBuscado)
     }catch (error) {
         console.log(error)
-        res.status(500).json({ message: "Ocurrió un error al intentar buscar el producto por id" })
+        res.status(500).json({ message: "Ocurrió un error al intentar buscar un producto por id" })
+    }
+}
+
+export const borrarProductoPorID = async (req, res) => {
+    try{
+        const productoBuscado = await Producto.findByIdAndDelete(req.params.id)
+        if(!productoBuscado){
+            return res.status(404).json({ message: "No se encontro el producto con el id enviado" })
+        }
+        res.status(200).json({ message: "Producto eliminado exitosamente" })
+    }catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Ocurrió un error al intentar borrar un producto por id" })
+    }
+}
+
+export const editarProductoPorID = async (req, res) => {
+    try{
+        const productoEditado = await Producto.findByIdAndUpdate(req.params.id, req.body, { new: true })
+        if(!productoEditado){
+            return res.status(404).json({ message: "No se encontro el producto con el id enviado" })
+        }
+        res.status(200).json({ message: "El producto se actualizo correctamente", producto: productoEditado })
+    }catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Ocurrió un error al intentar editar un producto por id" })
     }
 }
